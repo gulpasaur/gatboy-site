@@ -41,6 +41,7 @@ button,a.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:
 .meme h3{margin:0 0 3px;font-size:16px}.meme p{margin:0 0 4px;font-size:13.5px;line-height:1.4}.meme a{color:#b23a48;font-weight:700;overflow-wrap:anywhere}
 .meme .txt{flex:1;min-width:0}.meme .play{flex:none;width:84px;height:149px;padding:0;border-radius:8px;overflow:hidden;position:relative;background:#2a2433 url(art/bulb_short.jpg) center/cover}
 .meme .play::after{content:'\25B6';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;line-height:38px;border-radius:50%;background:rgba(23,20,28,.78);color:#fff;font-size:15px;text-indent:3px}
+.meme#cactus .play{background-image:url(art/cactus_short.jpg)}
 .meme.on{flex-direction:column}.meme iframe{display:block;border:0;border-radius:8px;width:100%;max-width:270px;aspect-ratio:9/16;margin:0 auto;background:#000}
 </style>
 </head>
@@ -68,6 +69,16 @@ button,a.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:
           <p><a href="https://www.youtube.com/shorts/HAx_lcpClO8" target="_blank" rel="noopener">Open it on YouTube</a></p>
           <p id="bulb-coin" hidden></p>
           <p><a href="https://x.com/Gulpasaur/status/2136838958793535672" target="_blank" rel="noopener">Token rules and updates on X</a></p>
+        </div>
+      </div>
+      <div class="meme" id="cactus">
+        <button class="play" id="cactus-play" aria-label="Play the short: Don't Hug The Cactus!"></button>
+        <div class="txt">
+          <h3>Don't Hug The Cactus!</h3>
+          <p>Our short about a cactus who just wanted one hug.</p>
+          <p><b>1,764 views</b> on YouTube, read on Dec 27, 2026.</p>
+          <p><a href="https://www.youtube.com/shorts/km_x3xGT-4s" target="_blank" rel="noopener">Open it on YouTube</a></p>
+          <p id="cactus-coin" hidden></p>
         </div>
       </div>
       <p class="links">Gatboy is also on: <a class="l-yt" target="_blank" rel="noopener">YouTube shorts</a> <a class="l-x" target="_blank" rel="noopener">X</a></p>
@@ -107,7 +118,7 @@ const X_URL = 'https://x.com/' + X_HANDLE, YT_URL = 'https://www.youtube.com/@' 
 const PROD_API = '';                                  // shared tally server. Empty = off (the page works fully without it).
 const PER_DAY = 12;
 // Visit counter: a free public counter, no sign-up, no key. It gets a counter name and nothing else (no id, no text, no save data).
-// Counted once per browser per day. Names: visit, visit-<date>, from-yt, from-yt-<date>, from-x, from-x-<date>, from-bulb, from-bulb-<date> (?from=bulb, the pinned comment of the bulb short; it also counts as from-yt), done, done-<date>.
+// Counted once per browser per day. Names: visit, visit-<date>, from-yt, from-yt-<date>, from-x, from-x-<date>, from-bulb, from-bulb-<date> (?from=bulb, the pinned comment of the bulb short; it also counts as from-yt), from-cactus the same way, done, done-<date>.
 // Read a number: https://abacus.jasoncameron.dev/get/<COUNT_NS>/<name>   If the counter is down the page plays the same.
 const COUNT_URL = 'https://abacus.jasoncameron.dev', COUNT_NS = 'gatboy-a1';
 const FL = {chaos: {c: '#e5484d', noun: 'Gremlin', adj: 'Feral'}, cozy: {c: '#d9952b', noun: 'Blanket', adj: 'Soft'}, salty: {c: '#2f7fc4', noun: 'Critic', adj: 'Salty'}, brainy: {c: '#7457c9', noun: 'Scholar', adj: 'Nerdy'}, hype: {c: '#249a62', noun: 'Hypeman', adj: 'Loud'}};
@@ -119,10 +130,10 @@ const R = a => a[Math.floor(Math.random() * a.length)], clamp = (v, a, b) => Mat
 // ---------- saved Gatboy ----------
 let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (!S || !S.w) S = {born: TODAY, days: [], meals: 0, w: {}, sents: [], eaten: {}, mute: false};
-const FROM = {yt: 'yt', youtube: 'yt', bulb: 'yt', x: 'x'}[(new URLSearchParams(location.search).get('from') || '').toLowerCase()] || '';
+const FROM = {yt: 'yt', youtube: 'yt', bulb: 'yt', cactus: 'yt', x: 'x'}[(new URLSearchParams(location.search).get('from') || '').toLowerCase()] || '';
 const countNs = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:' ? (/^[a-z0-9-]{3,40}$/.test(new URLSearchParams(location.search).get('ns') || '') ? new URLSearchParams(location.search).get('ns') : '') : COUNT_NS;   // local pages count only into ?ns=<test name>
 function count(name) { if (!countNs) return; const d = new Date().toISOString().slice(0, 10), k = 'gatcnt:' + countNs + ':' + name; try { if (localStorage.getItem(k) === d) return; localStorage.setItem(k, d); } catch (e) { return; } for (const key of [name, name + '-' + d]) fetch(COUNT_URL + '/hit/' + countNs + '/' + key, {mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true}).catch(() => {}); }
-count('visit'); if (FROM) count('from-' + FROM); if ((qs.get('from') || '').toLowerCase() === 'bulb') count('from-bulb');
+count('visit'); if (FROM) count('from-' + FROM); { const f = (qs.get('from') || '').toLowerCase(); if (f === 'bulb' || f === 'cactus') count('from-' + f); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let B = Br.build(S.sents);
 const dayNo = () => S.days.length + (S.days.includes(TODAY) ? 0 : 1);
@@ -362,15 +373,17 @@ function coinLine(mints) {
     : !mints.length ? ['We have no coin yet. We may launch more than one and make no promise about how many. Each is named after one of our own shorts or posts, on pump.fun, from wallet ', wal(), '.' + end]
     : ['Our coins so far, each named after one of our own shorts or posts, on pump.fun: ', ...mints.flatMap((m, i) => [i ? ', ' : '', link(m, 'https://pump.fun/coin/' + m)]), '. All from wallet ', wal(), ', and there may be more. The developer buys some of each coin at launch and can sell it; the rules are in each coin\'s description.' + end])));
 }
-// the Last Bulb block: coin.json "bulb": "<token address>" shows its token line; without it the line stays hidden
-function bulbCoin(j) {
-  const m = j && typeof j.bulb === 'string' ? j.bulb.trim() : ''; if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(m)) return;
+// the meme blocks: coin.json "bulb": "<token address>" and "cactus": {"mint": "<token address>", "name": "...", "symbol": "..."} show the token lines; without them the lines stay hidden
+function memeCoin(id, c) {
+  const m = c && typeof c.mint === 'string' ? c.mint.trim() : ''; if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(m) || !c.name || !c.symbol) return;
   const a = document.createElement('a'); a.href = 'https://pump.fun/coin/' + m; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m;
-  $('bulb-coin').replaceChildren('This meme has a token on pump.fun, Last Bulb (LASTBULB): ', a); $('bulb-coin').hidden = false;
+  $(id + '-coin').replaceChildren('This meme has a token on pump.fun, ' + c.name + ' (' + c.symbol + '): ', a); $(id + '-coin').hidden = false;
 }
-$('bulb-play').onclick = () => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/HAx_lcpClO8?autoplay=1&playsinline=1&rel=0'; f.title = 'Every Light Turns On But One'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true; $('bulb-play').replaceWith(f); $('bulb').classList.add('on'); };
-$('go').addEventListener('click', () => { const f = document.querySelector('#bulb iframe'); if (f) f.remove(); });   // starting the game stops the video
-fetch('coin.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { coinLine(coinList(j)); bulbCoin(j); }).catch(() => coinLine(null));
+function memeCoins(j) { if (!j) return; memeCoin('bulb', {mint: j.bulb, name: 'Last Bulb', symbol: 'LASTBULB'}); memeCoin('cactus', j.cactus); }
+function memePlay(id, yt, title) { $(id + '-play').onclick = () => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&playsinline=1&rel=0'; f.title = title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true; $(id + '-play').replaceWith(f); $(id).classList.add('on'); }; }
+memePlay('bulb', 'HAx_lcpClO8', 'Every Light Turns On But One'); memePlay('cactus', 'km_x3xGT-4s', "Don't Hug The Cactus!");
+$('go').addEventListener('click', () => document.querySelectorAll('.meme iframe').forEach(f => f.remove()));   // starting the game stops the videos
+fetch('coin.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { coinLine(coinList(j)); memeCoins(j); }).catch(() => coinLine(null));
 document.querySelectorAll('.l-yt').forEach(a => a.href = YT_URL); document.querySelectorAll('.l-x').forEach(a => { a.href = X_URL; a.textContent = 'X @' + X_HANDLE; });
 showStart();
 // for tests and for the curious
