@@ -1,0 +1,10 @@
+{
+ "name": "Don't Pull That Carrot!",
+ "symbol": "CARROT",
+ "description": "He pulls and slips. Birds land on his ears, then a rocket lifts him, then the ground drops away: a mole is pulling the other end. The carrot snaps, they share it, and a new sprout pops up. From Gatboy's shorts: https://youtube.com/shorts/jc0RnGjsFiY Dev bought 0.915 SOL at launch. If outside wallets buy at least 0.5 SOL in the first 10 seconds, dev bag locks for 30 seconds (no cancel) at launch +3s, dev claims it back right after unlock and sells, and the other launch wallets sell right after the lock; the lock address gets posted on @GatboyXYZ. If outside wallets buy less than 0.5 SOL in the first 10 seconds, dev does not lock and sells at minute 5. Dev never sells before minute 60 except when no outside wallets bought 0.5 SOL in the first 10 seconds (then dev sells at minute 5). One dev wallet. Other wallets may buy at launch. We use a new wallet for each new coin; all our launch wallets are listed at gatboy.xyz.",
+ "image": "https://gatboy.xyz/t/carrot.png",
+ "showName": true,
+ "createdOn": "https://pump.fun",
+ "twitter": "https://x.com/GatboyXYZ",
+ "website": "https://gatboy.xyz/"
+}
