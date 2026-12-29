@@ -1,0 +1,10 @@
+{
+ "name": "Don't Look Under The Bed!",
+ "symbol": "BEDBUG",
+ "description": "Something under the bed keeps grabbing his sock, his pillow and his blanket. He finally looks: the purple monster is hiding from a tiny spider. From Gatboy's shorts: https://youtube.com/shorts/yFEHipm2tXw Dev bought 0.915 SOL at launch. If outside wallets buy at least 0.1 SOL in the first 10 seconds, dev bag locks for 30 seconds (no cancel) at launch +8s, dev claims it back right after unlock and sells, and the other launch wallets sell right after the lock; the lock address gets posted on @GatboyXYZ. If outside wallets buy less than 0.1 SOL in the first 10 seconds, dev does not lock and sells at minute 5. Dev never sells before minute 60 except when no outside wallets bought 0.1 SOL in the first 10 seconds (then dev sells at minute 5). One dev wallet. Other wallets may buy at launch. We use a new wallet for each new coin; all our launch wallets are listed at gatboy.xyz.",
+ "image": "https://gatboy.xyz/t/underbed.png",
+ "showName": true,
+ "createdOn": "https://pump.fun",
+ "twitter": "https://x.com/GatboyXYZ",
+ "website": "https://gatboy.xyz/"
+}
