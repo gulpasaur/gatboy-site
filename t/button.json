@@ -1,10 +1,10 @@
 {
  "name": "Don't Push The Button",
  "symbol": "BUTTON",
- "description": "One push gives him giant hair, the second the sea, the third space. Then he can't stop. Zoom out: the button is the nose of a giant cat, who boops him back. From Gatboy's shorts: https://youtube.com/shorts/qpUuW7ZAYrs Dev bought 0.69 SOL at launch. Dev bag locks for 180 days once outside wallets have bought 40 SOL, or creator fees reach 4 SOL, or the bonding curve holds 85 SOL; the lock address gets posted on @Gulpasaur. If others have bought less than 1 SOL in total by minute 60, dev sells then. After minute 60, if no new outside wallet buys for 20 minutes, dev sells. If it doesn't lock by hour 24, dev sells then. Dev never sells sooner than 60 minutes after launch, and says so on @Gulpasaur. One dev wallet. Other wallets may buy at launch. We use a new wallet for each new coin; all our launch wallets are listed at gatboy.xyz.",
+ "description": "One push gives him giant hair, the second the sea, the third space. Then he can't stop. Zoom out: the button is the nose of a giant cat, who boops him back. From Gatboy's shorts: https://youtube.com/shorts/qpUuW7ZAYrs Dev bought 0.6 SOL at launch. If outside wallets buy at least 0.5 SOL in the first 10 seconds, dev bag locks for 180 days at launch +3s (no cancel) and the other launch wallets sell right after the lock; the lock address gets posted on @GatboyXYZ. If outside wallets buy less than 0.5 SOL in the first 10 seconds, dev does not lock and sells at minute 5. Dev never sells before minute 60 except when no outside wallets bought 0.5 SOL in the first 10 seconds (then dev sells at minute 5). One dev wallet. Other wallets may buy at launch. We use a new wallet for each new coin; all our launch wallets are listed at gatboy.xyz.",
  "image": "https://gatboy.xyz/t/button.png",
  "showName": true,
  "createdOn": "https://pump.fun",
- "twitter": "https://x.com/Gulpasaur",
+ "twitter": "https://x.com/GatboyXYZ",
  "website": "https://gatboy.xyz/"
 }
