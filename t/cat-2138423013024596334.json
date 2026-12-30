@@ -1,0 +1,10 @@
+{
+ "name": "Every Cat Fits But One",
+ "symbol": "CAT",
+ "description": "Four boxes. Three kittens. One very big problem... From Gatboy's shorts: https://youtube.com/shorts/dretEuf31YI Dev bought 0.30 SOL at launch alone (no other wallet bought in the launch slot). Four other wallets that are also ours each buy about 0.46 SOL right after launch, one every 0.4 seconds from launch +0.45 seconds (one slot apart, never in the launch slot): 2Wzzo9xVz8o3kQ2FurWAbtCriRRKXZDAWcVNedZu2jnP, AQpu6xnNDKqmHEoxenaDEJqv5fazGAo31wEBjVeSvhAf, 3eqeA8P7TDyHG4oyixcsaz5DJ4GHMn1tRvNFdpeCUStS, 5QcQ5AxHA2LF3Zzc1LuQGvTfem4pop4yy91vsvkyhhtR. All five wallets sell everything together at minute 5 after launch, all at once. No other sells before that, and no buys after launch except those four buys in the first seconds. One dev wallet. Other wallets may buy after launch. We use a new launch wallet for each new coin unless the last coin got more than 3 SOL of outside buying in the first 10 seconds; all our launch and companion wallets are listed at gatboy.xyz.",
+ "image": "https://gatboy.xyz/t/cat.png",
+ "showName": true,
+ "createdOn": "https://pump.fun",
+ "twitter": "https://x.com/GatboyXYZ/status/2138423013024596334",
+ "website": "https://gatboy.xyz/"
+}
