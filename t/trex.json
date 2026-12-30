@@ -1,0 +1,10 @@
+{
+ "name": "Can The T-Rex Get A Hug?!",
+ "symbol": "TREX",
+ "description": "His arms are too short for everyone. Almost everyone. From Gatboy's shorts: https://youtube.com/shorts/CkBldxV9O68 Dev bought 0.30 SOL at launch alone (no other wallet bought in the launch slot). Four other wallets each buy 0.535 SOL right after launch, one every 0.4 seconds from launch +0.45 seconds (one slot apart, never in the launch slot). All five wallets sell everything together at once, only by these rules, judged from outside wallets' money: (1) if outside wallets' net buying (their buys minus their sells) has never reached 10 SOL, we sell when the outside sells in the last 10 seconds are at least 0.5 SOL and more than outside buys in the last 10 seconds and our tokens are worth more than we spent; (2) if net buying reached 10 SOL, we sell at minute 5; (3) with no such signal, we sell at minute 20. Dev never sells before minute 60 except when one of these rules says so. One dev wallet. Other wallets may buy after launch. We use a new wallet for each new coin unless the last coin got 10 SOL of outside buying in the first 10 seconds; all our launch wallets are listed at gatboy.xyz.",
+ "image": "https://gatboy.xyz/t/trex.png",
+ "showName": true,
+ "createdOn": "https://pump.fun",
+ "twitter": "https://x.com/GatboyXYZ",
+ "website": "https://gatboy.xyz/"
+}
