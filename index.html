@@ -33,7 +33,7 @@ button,a.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:
 #all{font-size:13px;margin:8px 0 0}
 .links{font-size:13px;margin:10px 0 0;color:#6b6272}.links a{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;background:#2a2433;color:#f4ecd8;text-decoration:none;font-weight:700}
 .hero{float:right;width:96px;height:120px;margin:-6px -4px 4px 8px}
-.coin{font-size:12.5px;line-height:1.4;margin:10px 0 0;color:#6b6272;overflow-wrap:anywhere}.coin a{color:#b23a48;font-weight:700}.coin:empty{display:none}
+.coin{font-size:12.5px;line-height:1.4;margin:10px 0 0;color:#6b6272;overflow-wrap:anywhere}.coin a{color:#b23a48;font-weight:700}.coin#companions{font-size:13px;color:#4a4350}.coin:empty{display:none}
 .vid{font-size:14px;margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#e2d5b6}.vid a{color:#b23a48;font-weight:700}
 #mute{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.08);color:#f4ecd8;font-size:12px;padding:6px 9px;border-radius:8px;font-weight:400}
 .ov#start{align-items:flex-start}#start .box{margin:auto}
@@ -60,6 +60,7 @@ button,a.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:
         <li><b>3</b>Throw a card in the basket to teach him it is not for him.</li>
       </ul>
       <button class="go" id="go">Start</button>
+      <p class="coin" id="companions"></p>
       <div class="meme" id="bulb">
         <button class="play" id="bulb-play" aria-label="Play the short: Every Light Turns On But One"></button>
         <div class="txt">
@@ -414,7 +415,14 @@ function memeCoins(j) { if (!j) return; memeCoin('bulb', {mint: j.bulb, name: 'L
 function memePlay(id, yt, title) { $(id + '-play').onclick = () => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&playsinline=1&rel=0'; f.title = title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true; $(id + '-play').replaceWith(f); $(id).classList.add('on'); }; }
 memePlay('bulb', 'HAx_lcpClO8', 'Every Light Turns On But One'); memePlay('cactus', 'km_x3xGT-4s', "Don't Hug The Cactus!"); memePlay('ghost', 'fW5GONu2Q7s', "Who's Under The Smallest Sheet?!"); memePlay('fridge', '7zA5GbyVwwg', "Stop Opening The Fridge!"); memePlay('penguin', '8q2WZdzpjw0', "Can Anyone Push This Penguin?!");
 $('go').addEventListener('click', () => document.querySelectorAll('.meme iframe').forEach(f => f.remove()));   // starting the game stops the videos
-fetch('coin.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { coinLine(coinList(j), walletList(j)); memeCoins(j); }).catch(() => coinLine(null));
+const companionList = j => { const L = j && Array.isArray(j.companions) ? j.companions : []; return L.length && L.every(m => typeof m === 'string' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(m)) ? L : []; };
+function companionLine(companions) {
+  const p = document.getElementById('companions'); if (!p) return;
+  if (!companions.length) { p.replaceChildren(); return; }
+  const link = (t, u) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; return a; };
+  p.replaceChildren('These companion wallets are also ours. They buy in the same slot as a coin launch, and everything they buy is sold within 10 seconds of the launch: ', ...companions.flatMap((w, i) => [i ? ', ' : '', link(w, 'https://pump.fun/profile/' + w)]), '.');
+}
+fetch('coin.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { coinLine(coinList(j), walletList(j)); companionLine(companionList(j)); memeCoins(j); }).catch(() => coinLine(null));
 document.querySelectorAll('.l-yt').forEach(a => a.href = YT_URL); document.querySelectorAll('.l-x').forEach(a => { a.href = X_URL; a.textContent = 'X @' + X_HANDLE; });
 showStart();
 // for tests and for the curious
