@@ -1,0 +1,10 @@
+{
+ "name": "Every Mailbox Has Mail But One",
+ "symbol": "MAILBOX",
+ "description": "Four mailboxes. Three letters. One cobweb... From Gatboy's shorts: https://youtube.com/shorts/HhIzPoA1_Xo Dev bought 0.30 SOL at launch alone (no other wallet bought in the launch slot). Four other wallets that are also ours each buy about 0.45 SOL right after launch, one every 0.4 seconds from launch +0.45 seconds (one slot apart, never in the launch slot): 7ouXD7bupTFcskTXAG6S1DpwKpc5qFQ7xNEncHaJ8GY2, 5PVPLtHa4niF5N7nmRaaezt4q9SRJ6XvP2KJL7YPVtg4, Bp413VYv1WEAhJPe4HNqQuoSXT3KY5XQmkTqCxAWr63M, AyK1rwMtoXFuusVCPY45qnUigoQkWBzw44iM57KdDfUv. All five wallets sell everything together at minute 5 after launch, all at once. No other sells before that, and no buys after launch except those four buys in the first seconds. One dev wallet. Other wallets may buy after launch. We use a new launch wallet for each new coin unless the last coin got more than 3 SOL of outside buying in the first 10 seconds; all our launch and companion wallets are listed at gatboy.xyz.",
+ "image": "https://gatboy.xyz/t/mailbox.png",
+ "showName": true,
+ "createdOn": "https://pump.fun",
+ "twitter": "https://x.com/GatboyXYZ/status/2138430578211127683",
+ "website": "https://gatboy.xyz/"
+}
