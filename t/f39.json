@@ -1,0 +1,10 @@
+{
+ "name": "New Year's First Day",
+ "symbol": "DAYONE",
+ "description": "10:00 AM: fresh start. 10:00 PM: still here. Day one: bed. From X topic: first day of the new year (새해 첫날) Dev bought 0.30 SOL at launch, alone: no other wallet bought. Dev sells the whole bag at the moment the expected sale value stops growing (judged from outside wallets' buying, the curve, and time since launch), at minute 4 at the latest. No other sells before that. Creator fees are collected while holding. One dev wallet. We use a new wallet for each new coin unless the last coin got more than 3 SOL of outside buying in the first 10 seconds; all our launch wallets are listed at gatboy.xyz.",
+ "image": "https://gatboy.xyz/t/f39.png",
+ "showName": true,
+ "createdOn": "https://pump.fun",
+ "twitter": "https://x.com/GatboyXYZ",
+ "website": "https://gatboy.xyz/"
+}
